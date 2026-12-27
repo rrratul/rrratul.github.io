@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const theme = themeFilter?.value || '';
         const category = categoryFilter?.value || '';
 
-        const text = row.innerText.toLowerCase();
+        const text = row.textContent.toLowerCase();
         const rowTheme = row.dataset.theme || '';
         const rowCategory = row.dataset.category || '';
 
@@ -58,6 +58,25 @@ document.addEventListener('DOMContentLoaded', () => {
         .forEach(control => control.addEventListener('input', render));
 
     rows.forEach(row => {
+        const panel = document.querySelector('[data-detail-view]');
+        if (panel) {
+            row.tabIndex = 0;
+            const showDetails = event => {
+                if (event.target.closest('a, button')) return;
+                if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+                event.preventDefault();
+                const details = row.cells[0].cloneNode(true);
+                const abstract = details.querySelector('.pub-abstract');
+                if (abstract) abstract.classList.remove('pub-abstract');
+                const citation = document.createElement('p');
+                citation.textContent = row.dataset.bibtex;
+                citation.style.overflowWrap = 'anywhere';
+                panel.replaceChildren(...details.children, row.cells[1].firstElementChild.cloneNode(true), citation);
+                panel.scrollIntoView({ block: 'center' });
+            };
+            row.addEventListener('click', showDetails);
+            row.addEventListener('keydown', showDetails);
+        }
         row.querySelectorAll('[data-copy-bibtex]').forEach(button => {
             button.addEventListener('click', async () => {
                 const content = button.dataset.bibtex || row.dataset.bibtex || '';

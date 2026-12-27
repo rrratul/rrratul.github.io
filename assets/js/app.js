@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 { label: 'Platform Preview', src: null, icon: '🌾', caption: 'Web application dashboard — screenshot in preparation.' },
                 { label: 'Architecture', src: null, icon: '⚙️', caption: 'System architecture and data flow diagram.' }
             ],
-            links: [{ label: 'GitHub Repository', href: 'https://github.com/Rezaur16' }]
+            links: [{ label: 'GitHub profile', href: 'https://github.com/rrratul' }]
         },
         'soundids-sp': {
             kicker: 'Research Project',
@@ -691,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (ext === 'pdf') {
             v.frame.src = 'about:blank';
-            requestAnimationFrame(() => { v.frame.src = `${absoluteUrl}${absoluteUrl.includes('?') ? '&' : '?'}v=${Date.now()}#page=1&zoom=page-width`; });
+            requestAnimationFrame(() => { v.frame.src = `${absoluteUrl}#page=1&zoom=page-width`; });
         } else if (['ppt', 'pptx'].includes(ext)) {
             v.frame.src = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(absoluteUrl)}`;
         } else {
@@ -859,23 +859,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ============================================================
-    //  SCROLL REVEAL
-    // ============================================================
-    if ('IntersectionObserver' in window) {
-        const revealObs = new IntersectionObserver((entries, obs) => {
-            entries.forEach((entry, i) => {
-                if (!entry.isIntersecting) return;
-                setTimeout(() => entry.target.classList.add('is-visible'), i * 60);
-                obs.unobserve(entry.target);
-            });
-        }, { threshold: 0.10, rootMargin: '0px 0px -50px 0px' });
-
-        document.querySelectorAll('.reveal').forEach(t => revealObs.observe(t));
-    } else {
-        document.querySelectorAll('.reveal').forEach(t => t.classList.add('is-visible'));
-    }
-
-    // ============================================================
     //  ACHIEVEMENT FILTER TABS
     // ============================================================
     const filterTabs = document.querySelectorAll('.filter-tab');
@@ -950,7 +933,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const item = list[current];
             const img  = item.querySelector('img');
             const cap  = item.querySelector('.gallery-caption-title');
-            lbImg.src = img ? img.src : '';
+            lbImg.src = img ? (img.dataset.full || img.src) : '';
             lbImg.alt = img ? img.alt : '';
             lbCaption.textContent = cap ? cap.textContent : '';
             lbCounter.textContent = `${current + 1} / ${list.length}`;
