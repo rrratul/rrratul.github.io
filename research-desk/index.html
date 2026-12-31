@@ -5,14 +5,18 @@
 @media(max-width:990px){main{margin:0}aside{display:none}.hide aside{display:flex}.hide #mobile{display:block;position:fixed;inset:0;z-index:3;background:#17234866;width:100%}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats button{font-size:13px}.stats strong{font-size:24px}.crumb{display:none}.search{width:100%}article{padding:20px 13px}header{height:60px}h1{font-size:26px}.chart{gap:14px;padding:18px}.ring{width:117px;height:117px}.ring div{width:89px;height:89px}.item{padding:13px}.item .tag{font-size:12px}.pad,.intro .pad{padding:16px}.tools select{max-width:100%}}
 .googleBtn{background:#fff;border:1px solid #ced4df;color:#27344d;padding:9px 14px;white-space:nowrap;border-radius:22px;font-size:14px;font-weight:550;line-height:20px}.googleBtn:hover{background:#f4f7ff;border-color:#95a7cf;color:#233d75}.googleBtn svg{stroke:none;flex:none}.accountLine{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.accountLine small{display:block}.pad details{font-size:14px}.pad summary{cursor:pointer;color:var(--v);font-weight:600}.pad details p{margin-top:9px}.pad input{min-width:0}.pad label{min-width:0}.pad{grid-template-columns:minmax(0,1fr)}#identity{flex:none}.search{min-width:0}#msg{color:#9a4718}#msg:empty{display:none}@media(max-width:600px){header{padding:0 10px;gap:8px}.googleBtn{font-size:13px;padding:8px 10px;gap:6px}.search input{padding-left:10px}.search svg{display:none}.crumb{display:none}}
-</style></head><body><button id="mobile" aria-label="Close navigation" onclick="toggle()"></button><aside></aside><main><header></header><article></article></main><dialog></dialog><div id="toast" role="status"></div>
+html{scrollbar-gutter:stable}aside nav{padding-bottom:12px}aside button{min-height:40px}aside footer{padding-top:6px}h4{margin-top:14px}.brand{margin-bottom:17px}button,a{transition:background-color .14s,color .14s,border-color .14s}button:focus-visible,a:focus-visible{outline:3px solid #9583fc;outline-offset:2px}.stats button{border-bottom:3px solid #d9d2ff}.stats button:nth-child(2){border-bottom-color:#bfdeff}.stats button:nth-child(3){border-bottom-color:#bdeadc}.stats button:nth-child(4){border-bottom-color:#f9dfb4}.event,.todo{display:flex;align-items:center;width:100%;padding:13px 18px;gap:13px;border-bottom:1px solid #edf0f6;justify-content:flex-start;font-size:14px;font-weight:600}.event:last-child{border:0}.event:hover,.todo:hover{background:#f8f8ff}.cal{flex:none;text-align:center;width:44px;border-radius:10px;color:var(--v);background:#f0edff;padding:5px;line-height:1.2;font-size:12px;text-transform:uppercase;letter-spacing:.4px}.cal b{display:block;font-size:19px;font-weight:650}.event:first-of-type .cal{color:#b04c27;background:#fff0e6}.event small,.todo small{font-size:13px;display:block;font-weight:400;margin-top:3px}.grade{font-size:12px;padding:2px 7px;background:#e3f6f4;color:#087568;border-radius:6px;font-weight:650;font-style:normal;white-space:nowrap}.grade.star{color:#6043c7;background:#ede9ff}.name,.todo span{min-width:0;overflow-wrap:anywhere}.cut{margin-left:auto;text-align:right;font-size:13px;max-width:40%;flex:none;color:#3b4760}.todo .tag{margin-left:auto}.tick{border:1.5px solid #a5aec3;width:20px;height:20px;flex:none;border-radius:6px;position:relative}.tick:after{content:'';position:absolute;inset:-9px}.tick:hover{background:#dbd6ff;border-color:#6550f2}.locked{display:flex;text-align:center;flex-direction:column;gap:14px;align-items:center;padding:44px 22px}.locked a{font-size:14px}.meter{padding:18px;color:#68758b;font-size:14px}progress{display:block;width:100%;margin-top:8px;height:8px;border:0;border-radius:9px;overflow:hidden;accent-color:var(--v)}progress::-webkit-progress-bar{background:#eef0f8}progress::-webkit-progress-value{background:var(--v)}#record{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#record .actions{position:sticky;bottom:0;padding:10px 0;background:white}#editError{color:#a32c36}#editError:empty{display:none}.pad details label{margin-top:12px}.pad input,.pad select,.pad textarea{font-size:16px}.name small{max-width:100%}dialog{overscroll-behavior:contain}.bar .actions{flex-wrap:wrap}.actions>a,.actions>button{min-height:41px}
+@media(min-width:991px) and (max-width:1280px){.agenda{grid-template-columns:1.3fr 1fr}.event,.todo{padding:12px;gap:9px}.bar{gap:10px}.stats button{padding:12px 10px;font-size:13px}}
+@media(max-width:990px){aside{max-width:87vw;padding-bottom:32px}.hide aside{box-shadow:10px 0 25px #101b3622}aside button{min-height:44px}.agenda{grid-template-columns:1fr 1fr}header{position:sticky;top:0;z-index:2}header>button{width:36px;height:44px}.search input{font-size:16px}}
+@media(max-width:790px){.agenda{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.bar{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:15px}.bar .actions{display:flex;gap:7px}.bar .actions>*{padding:9px;flex:1;font-size:14px;gap:5px}.tools{padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tools select{max-width:100%;width:100%;height:43px;font-size:16px}.tools .count{margin:0}.tools label{display:flex;gap:9px;align-items:center}.tools input{width:19px!important;height:19px}.scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%;max-width:none;min-width:0}thead{display:none}tr{padding:15px;border-top:1px solid var(--l);position:relative}td{display:flex;justify-content:space-between;border:0;padding:4px 0;gap:18px;text-align:right}td:before{content:attr(data-label);font-size:13px;color:#68758b;flex:none}td:first-child{display:block;text-align:left;padding:0 24px 9px 0;min-width:0;font-size:16px}td:first-child button{overflow-wrap:anywhere;display:block;width:100%}td:last-child{position:absolute;top:15px;right:14px;width:auto;min-width:0;padding:0}td .tag{max-width:75%;text-align:left}.event{padding:12px;gap:10px}.todo{padding:14px}.cut{max-width:35%}h2{font-size:16px;padding:15px 13px;gap:7px}.grid,.stats{margin-bottom:14px}.grid{gap:14px}dialog{width:100%;max-width:100%;border-radius:18px 18px 0 0;margin:auto 0 0;max-height:93dvh;padding-bottom:env(safe-area-inset-bottom)}#toast{white-space:normal;width:max-content;max-width:90vw}.pad,.intro .pad{padding:16px}.locked{padding:23px 15px}.intro{margin:0}.stats button{gap:8px;padding:13px 9px}.stats .tile{width:33px;height:36px}.stats svg{width:20px}.stats button span{min-width:0}html{scrollbar-gutter:auto}}
+@media(max-width:420px){.bar .actions>* svg{display:none}.event{display:grid;grid-template-columns:40px minmax(0,1fr);row-gap:3px}.event .cal{grid-row:span 2;width:40px}.cut{margin:0;text-align:left;max-width:none;display:flex;flex-wrap:wrap;column-gap:8px}.cut small{margin:0}.stats button{font-size:12px}.stats .tile{width:28px;height:32px}.search input{padding:8px}.agenda h2 button{font-size:13px}.bar .actions>*{padding:8px 5px;font-size:13px}.tag{overflow-wrap:anywhere}.name small{font-size:12px}.primary,.secondary{white-space:normal}.actions{gap:6px}}</style></head><body><button id="mobile" aria-label="Close navigation" onclick="toggle()"></button><aside></aside><main><header></header><article></article></main><dialog></dialog><div id="toast" role="status"></div>
 <script>
 'use strict'
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),short=(v,n=64)=>esc(String(v||'').length>n?String(v).slice(0,n)+'…':v),paths=['M3 7 12 2 21 7 12 12Z M3 12l9 5 9-5 M3 17l9 5 9-5','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 5h18v14H3z M3 6l9 7 9-7','M9 5h11v11H9l-5 4V5h5 M8 9h8 M8 12h5','M2 9l10-5 10 5-10 5z M6 12v5q6 5 12 0v-5 M22 9v7','M3 7h18v13H3z M8 7V4h8v3 M3 12q9 4 18 0 M12 12v3','M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9z M10 21h4','M2 6h8l2 2h10v12H2z','M5 2h9l5 5v15H5z M14 2v5h5 M9 12h6 M9 16h6','M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18 M8 15h2','M3 6l2 2 4-5 M12 6h9 M3 14l2 2 4-5 M12 14h9','M3 3h18v18H3z M9 3v18','M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0','M20 10a8 8 0 1 0-1 7 M20 4v6h-6','M12 4v16 M4 12h16','M5 5l14 14 M19 5 5 19','M4 18v-6 M10 18V6 M16 18V9 M22 18V3','M8 5h12v12 M20 5 7 18 M11 5H4v15h15v-6','M9 8H6a4 4 0 0 0 0 8h3 M15 8h3a4 4 0 0 1 0 8h-3 M8 12h8']
 const ic=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>',bt=(t,fn,i,c='')=>'<button class="'+c+'" onclick="'+esc(fn)+'">'+(i?ic(i):'')+esc(t)+'</button>',link=(s,u,c='link')=>/^https:\/\//i.test(u)?'<a rel="noopener noreferrer" target="_blank" class="'+c+'" href="'+esc(u)+'">'+esc(s)+'</a>':'',tile=i=>'<span class="tile">'+ic(i)+'</span>'
-const tabs=[null,null,[0,'Professor Outreach',172027,'A1:K',1],[2,'Mail updates',9903,'A1:I',1],[0,'Opportunities',0,'A1:K',1],[0,'Job Tracker',212026,'A1:L',1],[1,'IDEA',0,'A3:T',2],[2,'Projects',2100503821,'A1:L',1],[2,'Manuscripts',9901,'A1:L',1],[0,'Conference Tracker',221226,'A1:Q',1],[2,'Planning',9902,'A1:L',1],[1,'Recent Trends',15122026,'A1:G',1],[0,'Application Plan',2027,'A1:E',1]]
-const titles=['','Overview','Professor outreach','Replies & mail','University deadlines','Job tracker','Research ideas','Research projects','Manuscripts','Conferences','Planning','Recent trends','Application plan','Follow-ups','Missing materials','Next actions']
-const icon=[0,1,2,3,4,5,6,7,8,9,10,16,10,9,8,10],valid=x=>/^[\w-]{25,100}$/.test(x),sheetID=x=>x.trim().match(/(?:spreadsheets\/d\/|^)([\w-]{25,100})/)?.[1]||''
+const tabs=[null,null,[0,'Professor Outreach',172027,'A1:K',1],[2,'Mail updates',9903,'A1:I',1],[0,'Opportunities',0,'A1:K',1],[0,'Job Tracker',212026,'A1:L',1],[1,'IDEA',0,'A3:T',2],[2,'Projects',2100503821,'A1:L',1],[2,'Manuscripts',9901,'A1:L',1],[0,'Conference Tracker',221226,'A1:Q',1],[2,'Planning',9902,'A1:L',1],[1,'Recent Trends',15122026,'A1:G',1],[0,'Application Plan',2027,'A1:E',1],null,null,null,[2,'To-do',9904,'A1:L',1]]
+const titles=['','Overview','Professor outreach','Replies & mail','University deadlines','Job tracker','Research ideas','Research projects','Manuscripts','Conferences','Planning','Recent trends','Application plan','Follow-ups','Missing materials','Next actions','To-do']
+const icon=[0,1,2,3,4,5,6,7,8,9,10,16,10,9,8,10,10],valid=x=>/^[\w-]{25,100}$/.test(x),sheetID=x=>x.trim().match(/(?:spreadsheets\/d\/|^)([\w-]{25,100})/)?.[1]||''
 let cfg=JSON.parse(localStorage.getItem('rd-settings-v1')||'{}'),incoming=location.hash.slice(1).split('.')
 if(incoming.length===3&&incoming.every(valid)){cfg.ids=incoming;sessionStorage.setItem('desk-ids',JSON.stringify(incoming));history.replaceState(null,'',location.pathname)}
 cfg.client=cfg.client||localStorage.getItem("desk-client")||"";let ids=JSON.parse(sessionStorage.getItem('desk-ids')||'null')||cfg.ids||[],page=1,query='',filter='',country='',uni='',sent=false,data={},errors={},times={},fetching=false,account='',oauth='',expire=0,mailTokens={},live=[],list=[],timer,sequence=0
@@ -21,28 +25,28 @@ function toggle(){document.body.classList.toggle('hide')}
 function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',5000)}
 function modal(title,html){let d=$('dialog');d.innerHTML='<h2>'+esc(title)+bt('Close','closeBox()',15)+'</h2><div class="pad">'+html+'</div>';if(!d.open)d.showModal();d.scrollTop=0}
 function closeBox(){$('dialog').close()}
-function go(i,c='',u='',s=false){page=i;filter='';country=c;uni=u;sent=s;query='';$('#search').value='';if(innerWidth<=990)document.body.classList.remove('hide');draw();scrollTo(0,0)}
+function go(i,c='',u='',s=false){page=i;rank='';filter='';country=c;uni=u;sent=s;query='';$('#search').value='';if(innerWidth<=990)document.body.classList.remove('hide');draw();scrollTo(0,0)}
 const gLogo='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-2 3.3-4.7 3.3-8.1Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.6l-3.6-2.8a6.6 6.6 0 0 1-10-3.5H2v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.7 14.1a6.7 6.7 0 0 1 0-4.2V7.1H2a11 11 0 0 0 0 9.8Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .5 4.2 1.6l3.1-3.1A11 11 0 0 0 2 7.1l3.7 2.8A6.7 6.7 0 0 1 12 5.4Z"/></svg>'
 const googleBtn=(label='Sign in with Google',fn='auth(false)')=>'<button class="googleBtn" onclick="'+fn+'">'+gLogo+esc(label)+'</button>'
 const activeMail=()=>Object.keys(mailTokens).filter(u=>mailTokens[u].until>Date.now())
 function badge(){let all=activeMail(),connected=oauth&&expire>Date.now();$('#identity').innerHTML=connected||all.length?googleBtn(connected&&all.length?'Accounts':'Finish sign-in','settings()'):googleBtn()}
 function setupHTML(){
  let all=activeMail(),connected=oauth&&expire>Date.now()
- return '<h3>Google access</h3><p>Use the account that owns your private workbook. Allow Sheets reading, Gmail reading and sending. You review each email before sending.</p>'+
+ return '<h3>Google access</h3><p>Use the account that owns your private workbook. Allow Sheets editing and Gmail access. On a new device, Drive metadata access lets Research Desk find your private workbook by name. You review each email before sending.</p>'+
  (connected?'<div class="accountLine"><div><b>Sheets</b><small>'+esc(account)+'</small></div>'+tag('Connected')+'</div>':'')+
  all.map(u=>'<div class="accountLine"><div><b>Gmail</b><small>'+esc(u)+'</small></div>'+tag(mailTokens[u].send?'Read and send':'Read only')+'</div>').join('')+
  '<div class="actions">'+googleBtn(connected?'Switch Google account':'Sign in with Google')+((connected||all.length)?bt('Add another Gmail','auth(true)',2,'secondary')+bt('Sign out','signOut()',null,'secondary'):'')+'</div><p id="msg"></p>'+
- '<details '+(!cfg.client?'open':'')+'><summary>One-time Google setup</summary><p>In '+link('Google Cloud','https://console.cloud.google.com/auth/clients')+', enable the '+link('Sheets API','https://console.cloud.google.com/apis/library/sheets.googleapis.com')+' and '+link('Gmail API','https://console.cloud.google.com/apis/library/gmail.googleapis.com')+' in the same project. Create a Web application client with this authorized JavaScript origin.</p><p><strong>'+esc(location.origin)+'</strong></p><p>For a testing app, add each account under '+link('Audience','https://console.cloud.google.com/auth/audience')+'. Paste the public client ID below. Never enter a secret.</p><label>Web client ID<input id="cid" placeholder="…apps.googleusercontent.com" value="'+esc(cfg.client||'')+'"></label></details>'+
- '<details '+(!ids[0]?'open':'')+'><summary>Workbook links</summary><p>Use your personal launch link or paste the three Sheet URLs here.</p>'+['Scholarship and outreach tracker','Research__idea','Private projects and mail workbook'].map((s,i)=>'<label>'+s+'<input id="id'+i+'" value="'+esc(ids[i]||'')+'" placeholder="Paste a Google Sheets URL"></label>').join('')+'</details><div><input style="width:auto" type="checkbox" id="remember" '+(cfg.remember?'checked':'')+'> Remember workbook links on this device</div><div class="actions">'+bt('Save settings','connect()',18,'secondary')+bt('Forget this device','disconnect()',null,'link')+'</div><small>Access tokens stay in this tab. Google may ask you to reconnect when they expire.</small>'
+ '<details '+(!cfg.client?'open':'')+'><summary>One-time Google setup</summary><p>In '+link('Google Cloud','https://console.cloud.google.com/auth/clients')+', enable the '+link('Drive API','https://console.cloud.google.com/apis/library/drive.googleapis.com')+', '+link('Sheets API','https://console.cloud.google.com/apis/library/sheets.googleapis.com')+' and '+link('Gmail API','https://console.cloud.google.com/apis/library/gmail.googleapis.com')+' in the same project. Create a Web application client with this authorized JavaScript origin.</p><p><strong>'+esc(location.origin)+'</strong></p><p>For a testing app, add each account under '+link('Audience','https://console.cloud.google.com/auth/audience')+'. Paste the public client ID below. Never enter a secret.</p><label>Web client ID<input id="cid" placeholder="…apps.googleusercontent.com" value="'+esc(cfg.client||'')+'"></label></details>'+
+ '<details '+''+'><summary>Workbook links</summary><p>Optional fallback if automatic discovery fails.</p>'+['Scholarship and outreach tracker','Research__idea','Private projects and mail workbook'].map((s,i)=>'<label>'+s+'<input id="id'+i+'" value="'+esc(ids[i]||'')+'" placeholder="Paste a Google Sheets URL"></label>').join('')+'</details><div><input style="width:auto" type="checkbox" id="remember" '+(cfg.remember?'checked':'')+'> Remember workbook links on this device</div><div class="actions">'+bt('Save settings','connect()',18,'secondary')+bt('Forget this device','disconnect()',null,'link')+'</div><small>Access tokens stay in this tab. Google may ask you to reconnect when they expire.</small>'
 }
 function settings(){if(!ids[0]&&!$('dialog').open){$('#cid')?.focus();return}modal('Connections',setupHTML())}
 function signOut(){location.reload()}
 function disconnect(){sessionStorage.removeItem('desk-ids');localStorage.removeItem('rd-settings-v1');localStorage.removeItem('desk-client');location.reload()}
 function message(s){if($('#msg')){$('#msg').textContent=s;$('#msg').scrollIntoView({block:'nearest'})}else toast(s)}
-function persist(){
+function persist(signing=false){
  if(!$('#id0'))return true
  let a=[0,1,2].map(i=>sheetID($('#id'+i).value))
- if(!a[0]){message('Open your personal launch link or enter the tracker under Workbook links.');return false}
+ if(!a[0]&&!signing){message('Open your personal launch link or enter the tracker under Workbook links.');return false}
  let client=$('#cid').value.trim()
  if(client&&!validClient(client)){message('Enter the public Web client ID ending in .apps.googleusercontent.com.');return false}
  if(a.join()!==ids.join()){data={};errors={};times={};live=[];sequence++;fetching=false}
@@ -62,36 +66,37 @@ function parse(p,rows){let head=rows[0]||[],skip=tabs[p][4];return rows.slice(sk
 function group(p){return data[p]||[]}
 async function refresh(){
  if(!ids[0]||fetching)return
- let run=++sequence;fetching=true;draw()
+ if(expire&&expire<=Date.now()){for(let p of [3,7,8,10,16]){delete data[p];delete times[p]};oauth='';expire=0;account='';live=[];draw()}
+ let run=++sequence;fetching=true;if(!Object.keys(times).length)draw()
  let jobs=[]
  for(let n=0;n<3;n++){
  const ps=tabs.flatMap((t,i)=>t&&t[0]===n?[i]:[])
- if(!ids[n])continue
- function update(p,rows){if(run!==sequence)return;data[p]=parse(p,rows);times[p]=Date.now();delete errors[p]}
+ if(!ids[n]){ps.forEach(p=>errors[p]='Missing workbook link');continue}
+ function update(p,rows){if(run!==sequence)return;headers[p]=rows[0]||[];data[p]=parse(p,rows);times[p]=Date.now();delete errors[p]}
  function failed(p,e){if(run===sequence)errors[p]=e.message}
- if(oauth&&expire>Date.now())jobs.push((async()=>{try{let args=new URLSearchParams;ps.forEach(p=>args.append('ranges',"'"+tabs[p][1]+"'!"+tabs[p][3]));let result=await api('https://sheets.googleapis.com/v4/spreadsheets/'+ids[n]+'/values:batchGet?'+args,oauth);ps.forEach((p,i)=>update(p,result.valueRanges[i].values||[]))}catch(e){ps.forEach(p=>failed(p,e))}})())
+ if(oauth&&expire>Date.now())jobs.push((async()=>{try{let args=new URLSearchParams;ps.forEach(p=>args.append('ranges',"'"+tabs[p][1]+"'!"+tabs[p][3]));let result=await api('https://sheets.googleapis.com/v4/spreadsheets/'+ids[n]+'/values:batchGet?'+args,oauth);ps.forEach((p,i)=>update(p,result.valueRanges[i].values||[]))}catch(e){await Promise.allSettled(ps.map(async p=>{try{let one=await api(sheetApi(p)+'/values/'+a1(p,tabs[p][3]),oauth);update(p,one.values||[])}catch(err){failed(p,err)}}))}})())
  else if(n!==2)ps.forEach(p=>jobs.push(jsonp(p).then(r=>update(p,r)).catch(e=>failed(p,e))))
  else ps.forEach(p=>failed(p,Error('Authorize private Sheets')))
  }
  await Promise.allSettled(jobs)
  if(run!==sequence)return
- await checkMail();fetching=false;draw()
+ fetching=false;draw();if(activeMail().length){await checkMail();if(run===sequence)draw()}
 }
 
 function nav(){
- $('aside').innerHTML='<div class="brand">'+ic(0)+'Research Desk</div><nav>'+[1,2,3,4,5,12,6,11,7,8,9,10,13,14,15].map(i=>({2:'<h4>Outreach</h4>',4:'<h4>Applications</h4>',6:'<h4>Research</h4>',10:'<h4>Tasks</h4>'}[i]||'')+bt(titles[i],'go('+i+')',icon[i],page===i&&!query?'active':'')).join('')+'</nav><footer>'+bt('Connections','settings()',18)+'</footer>'
+ $('aside').innerHTML='<div class="brand">'+ic(0)+'Research Desk</div><nav>'+[1,16,9,2,3,4,5,12,6,11,7,8,10,13,14,15].map(i=>({2:'<h4>Outreach</h4>',4:'<h4>Applications</h4>',6:'<h4>Research</h4>',10:'<h4>Tasks</h4>'}[i]||'')+bt(titles[i],'go('+i+')',icon[i],page===i&&!query?'active':'')).join('')+'</nav><footer>'+bt('Connections','settings()',18)+'</footer>'
 }
 const uniq=a=>[...new Set(a.filter(Boolean))],sentRows=()=>group(2).filter(r=>r.date&&!/draft|unsent|not sent/i.test(r.status)),isReply=s=>/replied|reply|response received/i.test(s)&&!/await|no reply|pending|auto/i.test(s)
 function mails(){let a=[...live,...group(3).filter(r=>!/sent|outgoing/i.test(r.a[4]))];let keys=new Set(a.map(r=>r.contact.toLowerCase()));return [...a.filter((r,i)=>a.findIndex(x=>x.a[8]===r.a[8])===i),...[...group(2),...group(5)].filter(r=>(isReply(r.status)||/auto.?reply/i.test(r.status))&&!keys.has(r.contact.toLowerCase())).map(r=>({...r,date:'',sub:r.contact||r.sub}))].sort((a,b)=>b.date.localeCompare(a.date))}
-function records(i){if(i===3)return mails();if(i===13||i===14)return [7,8,10].flatMap(group).filter(r=>r.a[i===13?6:7]);if(i===15)return [7,8,10,4,2,12].flatMap(group).filter(r=>r.action);if(i===2)return (sent?sentRows():[...group(2)]).sort((a,b)=>b.date.localeCompare(a.date));return group(i)}
+function records(i){if(i===9)return sortedConfs();if(i===3)return mails();if(i===13||i===14)return [7,8,10,16].flatMap(group).filter(r=>r.a[i===13?6:7]);if(i===15)return [7,8,10,16,4,2,12].flatMap(group).filter(r=>r.action);if(i===2)return (sent?sentRows():[...group(2)]).sort((a,b)=>b.date.localeCompare(a.date));return group(i)}
 function tag(t){return '<span class="tag '+(/draft|held|bounce|auto|closed/i.test(t)?'amber':/sent|replied|reply|publish|accept|complete/i.test(t)?'green':!t?'gray':'')+'">'+short(t||'Unspecified',46)+'</span>'}
 const opts=(vals,v,name)=>'<option value="">'+name+'</option>'+uniq(vals).sort().map(x=>'<option value="'+esc(x)+'" '+(x===v?'selected':'')+'>'+short(x,44)+'</option>').join('')
 function table(arr,p){
  if(!arr.length)return '<p class="note">'+(fetching?'Refreshing records…':'No matching records. Check the filters or open the source Sheet.')+'</p>'
- const cols=({2:['University / professor','Country','Sent in Dhaka','Status'],3:['Organization / contact','Location','Received in Dhaka','Mail status'],4:['University or program','Country','Deadline / window','Status'],5:['Employer / role','Location','Deadline','Status'],6:['Research idea','Sector','Publication potential','Feasibility'],9:['Conference','Location','Dhaka deadline','Status'],11:['Topic','Trend','First experiment','Feasibility'],12:['Priority','Action','When','Output'],13:['Entry','Follow-up','Next action','Status'],14:['Entry','Missing materials','Next action','Status']}[p]||['Entry','Section','Next action','Status'])
+ const cols=({2:['University / professor','Country','Sent in Dhaka','Status'],3:['Organization / contact','Location','Received in Dhaka','Mail status'],4:['University or program','Country','Deadline / window','Status'],5:['Employer / role','Location','Deadline','Status'],6:['Research idea','Sector','Publication potential','Feasibility'],9:['Conference / track','Rank','Deadline','Status'],16:['Task','Priority','Due date','Status'],11:['Topic','Trend','First experiment','Feasibility'],12:['Priority','Action','When','Output'],13:['Entry','Follow-up','Next action','Status'],14:['Entry','Missing materials','Next action','Status']}[p]||['Entry','Section','Next action','Status'])
  return '<div class="scroll"><table><thead><tr>'+cols.map(s=>'<th>'+s+'</th>').join('')+'<th></th></tr></thead><tbody>'+arr.map(r=>{
- let j=list.push(r)-1,s=r.p===3?r.contact:r.sub,col2=p===13?r.a[6]:p===14?r.a[7]:[6,11,12].includes(p)?s:r.place||titles[r.p],col3=p===6?r.a[19]:p===11?r.a[3]:[2,3,4,5,9,12].includes(p)?r.date:r.action
- return '<tr onclick="details('+j+')"><td><button>'+short(r.title,104)+'</button>'+(![6,11,12].includes(p)?'<small>'+short(s,78)+'</small>':'')+'</td><td>'+short(col2||'–',85)+'</td><td>'+(p===4?esc(col3||'Check source'):short(col3||'–',130))+'</td><td>'+tag(r.status)+'</td><td>'+ic(17)+'</td></tr>'}).join('')+'</tbody></table></div>'
+ let j=list.push(r)-1,s=r.p===3?r.contact:r.sub,col2=p===9?r.a[1]:p===16?r.a[4]:p===13?r.a[6]:p===14?r.a[7]:[6,11,12].includes(p)?s:r.place||titles[r.p],col3=p===9&&r.event?r.event.d+' '+(r.event.t?r.event.t+' ':'')+r.event.zone:p===16?r.date:p===6?r.a[19]:p===11?r.a[3]:[2,3,4,5,9,12].includes(p)?r.date:r.action
+ return '<tr onclick="details('+j+')"><td><button>'+short(r.title,104)+'</button>'+(![6,11,12].includes(p)?'<small>'+short(s,78)+'</small>':'')+'</td><td data-label="'+esc(cols[1])+'">'+short(col2||'–',85)+'</td><td data-label="'+esc(cols[2])+'">'+(p===4?esc(col3||'Check source'):short(col3||'–',130))+'</td><td data-label="'+esc(cols[3])+'">'+tag(r.status)+'</td><td>'+ic(17)+'</td></tr>'}).join('')+'</tbody></table></div>'
 }
 function heading(i,fn='go('+i+')'){return '<h2>'+ic(icon[i])+titles[i]+bt('View all',fn)+'</h2>'}
 function overview(){
@@ -99,29 +104,30 @@ function overview(){
  let grad=countries.map(([s,n],i)=>{let x=offset;offset+=360*n/a.length;return colors[i%5]+' '+x+'deg '+offset+'deg'}).join(',')
  let stats=[[2,a.length,'Emails sent','go(2,"","",true)'],[4,group(4).length,'Study opportunities'],[5,group(5).length,'Job records'],[6,group(6).length,'Research ideas']]
  let universities=uniq(a.map(r=>r.title)).map(s=>a.filter(r=>r.title===s)).sort((x,y)=>y.length-x.length)
- return '<div class="stats">'+stats.map(([i,n,t,f])=>'<button onclick="'+esc(f||'go('+i+')')+'">'+tile(icon[i])+'<span><strong>'+(times[i]?n:'–')+'</strong>'+t+'</span></button>').join('')+'</div><div class="grid"><section><h2>'+ic(4)+'Universities contacted'+bt('View all','go(2,"","",true)')+'</h2>'+universities.slice(0,5).map(rs=>'<button class="item" onclick="'+esc('go(2,"",'+JSON.stringify(rs[0].title)+',true)')+'">'+tile(4)+'<span>'+esc(rs[0].title)+'<small>'+esc(rs[0].place)+'</small></span>'+tag(rs.length+' sent')+'</button>').join('')+(!a.length?'<p class="note">Waiting for sent records.</p>':'')+'</section><section><h2>'+ic(16)+'Outreach by country</h2><div class="chart"><div class="ring" style="background:'+(grad?'conic-gradient('+grad+')':'#eff2fa')+'"><div><b>'+(times[2]?a.length:'–')+'</b>Emails sent</div></div><div class="legend">'+countries.map(([s,n],i)=>'<button onclick="'+esc('go(2,'+JSON.stringify(s)+',"",true)')+'"><i class="dot" style="background:'+colors[i%5]+'"></i>'+esc(s)+'<b>'+n+'</b></button>').join('')+'</div></div><p class="note">'+universities.length+' universities · '+countries.length+' countries · '+mails().filter(r=>isReply(r.status)).length+' replies<br>Counts use dated outreach rows, including delivery failures. Drafts are excluded.</p></section></div><section>'+heading(2,'go(2,"","",true)')+table(sentRows().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6),2)+'</section><br><section>'+heading(3)+table(mails().slice(0,5),3)+'</section>'
+ return '<div class="stats">'+stats.map(([i,n,t,f])=>'<button onclick="'+esc(f||'go('+i+')')+'">'+tile(icon[i])+'<span><strong>'+(times[i]?n:'–')+'</strong>'+t+'</span></button>').join('')+'</div>'+agenda()+'<div class="grid"><section><h2>'+ic(4)+'Universities contacted'+bt('View all','go(2,"","",true)')+'</h2>'+universities.slice(0,5).map(rs=>'<button class="item" onclick="'+esc('go(2,"",'+JSON.stringify(rs[0].title)+',true)')+'">'+tile(4)+'<span>'+esc(rs[0].title)+'<small>'+esc(rs[0].place)+'</small></span>'+tag(rs.length+' sent')+'</button>').join('')+(!a.length?'<p class="note">Waiting for sent records.</p>':'')+'</section><section><h2>'+ic(16)+'Outreach by country</h2><div class="chart"><div class="ring" style="background:'+(grad?'conic-gradient('+grad+')':'#eff2fa')+'"><div><b>'+(times[2]?a.length:'–')+'</b>Emails sent</div></div><div class="legend">'+countries.map(([s,n],i)=>'<button onclick="'+esc('go(2,'+JSON.stringify(s)+',"",true)')+'"><i class="dot" style="background:'+colors[i%5]+'"></i>'+esc(s)+'<b>'+n+'</b></button>').join('')+'</div></div><p class="note">'+universities.length+' universities · '+countries.length+' countries · '+mails().filter(r=>isReply(r.status)).length+' replies<br>Counts use dated outreach rows, including delivery failures. Drafts are excluded.</p></section></div><section>'+heading(2,'go(2,"","",true)')+table(sentRows().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6),2)+'</section><br><section>'+heading(3)+table(mails().slice(0,5),3)+'</section>'
 }
 function draw(){badge();
  nav();list=[];let p=query?0:page;$('#current').textContent=query?'Search':titles[p]
  if(!ids[0]){$('article').innerHTML='<section class="intro"><div class="pad">'+tile(18)+'<h1>Connect Research Desk</h1>'+setupHTML()+'</div></section>';return}
- let last=times[p]||Math.max(0,...Object.values(times)),bad=Object.keys(errors).filter(i=>tabs[i][0]!==2||[3,7,8,10,13,14,15].includes(p)),locked=[3,7,8,10,13,14,15].includes(p)&&(!oauth||expire<=Date.now()),sync=fetching?'Refreshing…':last?'Updated '+new Date(last).toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka'})+' Dhaka · 60s refresh':'Waiting for Sheets'
- let h='<div class="bar"><div><h1>'+(query?'Search results':titles[p])+'</h1><div class="sync"><i class="'+(fetching||bad.length?'wait':'')+'"></i>'+sync+'</div></div><div class="actions">'+bt('Refresh','refresh()',13,'secondary')+(tabs[p]?link('Open Sheet',url(p),'secondary'):'')+bt('Compose','compose()',2,'primary')+'</div></div>'
- if(locked)h+='<div class="notice">Private records need Google authorization. '+googleBtn()+' · '+link('Open private workbook',url(7))+'</div>'
+ let last=times[p]||Math.max(0,...Object.values(times)),bad=Object.keys(errors).filter(i=>tabs[i][0]!==2||[3,7,8,10,13,14,15,16].includes(p)),locked=[3,7,8,10,13,14,15,16].includes(p)&&(!oauth||expire<=Date.now()),sync=fetching?'Refreshing…':last?'Updated '+new Date(last).toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka'})+' Dhaka · 60s refresh':'Waiting for Sheets'
+ let h='<div class="bar"><div><h1>'+(query?'Search results':titles[p])+'</h1><div class="sync"><i class="'+(fetching||bad.length?'wait':'')+'"></i>'+sync+'</div></div><div class="actions">'+bt('Refresh','refresh()',13,'secondary')+(tabs[p]?link('Open Sheet',url(p),'secondary'):'')+bt('Compose','compose()',2,'secondary')+((p===1||tabs[p]&&p!==3)?bt(p===1||p===16?'Add task':'Add entry','editor('+(p===1?16:p)+')',14,'primary'):'')+'</div></div>'
+ if(locked)h+='<div class="notice">Private records need Google authorization. '+googleBtn()+' · '+link('Open '+titles[p]+' in Sheets',url(tabs[p]?.[0]===2?p:7))+'</div>'
  else if(bad.length)h+='<div class="notice">Could not refresh '+bad.map(i=>titles[i]).join(', ')+'. Previously loaded rows may be stale. '+bt('Check access','settings()',18,'link')+'</div>'
- if(p===7||p===8){let counts=uniq(group(p).map(r=>r.status));h+='<div class="actions" style="margin-bottom:16px">'+counts.map(s=>bt(s+' · '+group(p).filter(r=>r.status===s).length,'filter='+JSON.stringify(s)+';draw()',16,'secondary')).join('')+'</div>'}
+ if(p===7||p===8||p===16){let counts=uniq(group(p).map(r=>r.status));h+='<div class="actions" style="margin-bottom:16px">'+counts.map(s=>bt(s+' · '+group(p).filter(r=>r.status===s).length,'filter='+JSON.stringify(s)+';draw()',16,'secondary')).join('')+'</div>'}
  if(p===3)h+='<div class="actions" style="margin-bottom:16px">'+(activeMail().length?bt('Add mailbox','auth(true)',2,'secondary'):googleBtn())+'<small>'+esc(mailStatus||'Showing Sheet statuses. Connect Gmail for live thread updates.')+'</small></div>'
  if(p===1)h+=overview()
+ else if(tabs[p]?.[0]===2&&p!==3&&!times[p])h+='<section><p class="note">'+(locked?'This section is private. Sign in with the account that owns your Research Desk workbook.':fetching?'Loading private records…':'Unable to read this tab. Check the workbook link and account permissions.')+'</p></section>'
  else {
  let rows=p?records(p):Object.values(data).flat().concat(live).filter(r=>r.a.join(' ').toLowerCase().includes(query.toLowerCase()))
- let items=rows.filter(r=>(!filter||r.status===filter)&&(!country||r.place===country)&&(!uni||r.title===uni))
+ let items=rows.filter(r=>(p!==9||!rank||rank===r.a[1])&&(!filter||r.status===filter)&&(!country||r.place===country)&&(!uni||r.title===uni))
  let sel=(key,a,v,n)=>'<select aria-label="'+n+'" onchange="'+key+'=this.value;'+(key==='country'?'uni="";':'')+'draw()">'+opts(a,v,n)+'</select>'
- h+='<section><div class="tools">'+(p===2?'<label style="font-size:14px"><input type="checkbox" style="width:auto" '+(sent?'checked':'')+' onchange="sent=this.checked;filter=country=uni=\'\';draw()"> Sent only</label>':'')+sel('filter',rows.map(r=>r.status),filter,'All statuses')+([2,3,4,5].includes(p)?sel('country',rows.map(r=>r.place),country,p===5?'All locations':'All countries'):'')+(p===2?sel('uni',rows.filter(r=>!country||country===r.place).map(r=>r.title),uni,'All universities'):'')+'<span class="count">'+items.length+' records</span></div>'+table(items,p)+'</section>'
+ h+='<section><div class="tools">'+(p===2?'<label style="font-size:14px"><input type="checkbox" style="width:auto" '+(sent?'checked':'')+' onchange="sent=this.checked;filter=country=uni=\'\';draw()"> Sent only</label>':'')+(p===9?sel('rank',rows.map(r=>r.a[1]),rank,'All ranks'):'')+sel('filter',rows.map(r=>r.status),filter,'All statuses')+([2,3,4,5].includes(p)?sel('country',rows.map(r=>r.place),country,p===5?'All locations':'All countries'):'')+(p===2?sel('uni',rows.filter(r=>!country||country===r.place).map(r=>r.title),uni,'All universities'):'')+'<span class="count">'+items.length+' records</span></div>'+table(items,p)+'</section>'
  if(tabs[p])h+='<p class="note">'+link('Add, edit or remove rows in Google Sheets',url(p))+' · Changes appear on the next refresh.</p>'
  }
  $('article').innerHTML=h
 }
 let selected
-function details(j){let r=selected=list[j],duplicates=group(r.p).filter(x=>x!==r&&x.row!==r.row&&((r.contact&&r.contact.toLowerCase()===x.contact.toLowerCase())||(x.title.toLowerCase()===r.title.toLowerCase()&&x.sub.toLowerCase()===r.sub.toLowerCase())));modal(titles[r.p],(duplicates.length?'<div class="notice">Possible duplicate in row '+duplicates.map(x=>x.row).join(', ')+'</div>':'')+'<h3>'+esc(r.title)+'</h3><div class="actions">'+(r.row?link('Edit in Sheets',url(r.p,r.row),'secondary'):'')+(r.contact?.includes('@')?bt('Compose email','compose(selected)',2,'primary'):'')+'</div><dl>'+r.a.map((x,i)=>x?'<dt>'+esc(r.head[i]||'Details')+'</dt><dd>'+(link('Open link',x)||esc(x))+'</dd>':'').join('')+'</dl>')}
+function details(j){let r=selected=list[j],duplicates=group(r.p).filter(x=>x!==r&&x.row!==r.row&&((r.contact&&r.contact.toLowerCase()===x.contact.toLowerCase())||(x.title.toLowerCase()===r.title.toLowerCase()&&x.sub.toLowerCase()===r.sub.toLowerCase())));modal(titles[r.p],(duplicates.length?'<div class="notice">Possible duplicate in row '+duplicates.map(x=>x.row).join(', ')+'</div>':'')+'<h3>'+esc(r.title)+'</h3><div class="actions">'+(r.row&&r.p!==3?bt('Edit entry','editor(selected.p,selected)',null,'primary'):'')+(r.row?link('Open in Sheets',url(r.p,r.row),'secondary'):'')+(r.contact?.includes('@')?bt('Compose email','compose(selected)',2,'primary'):'')+'</div><dl>'+r.a.map((x,i)=>x?'<dt>'+esc(r.head[i]||'Details')+'</dt><dd>'+(link('Open link',x)||esc(x))+'</dd>':'').join('')+'</dl>')}
 
 let mailStatus='',readyGIS=false
 const validClient=s=>/^[\w-]+\.apps\.googleusercontent\.com$/.test(s)
@@ -134,13 +140,14 @@ function loadGIS(){
  s.onerror=()=>{googleLoading=false;if(cfg.client)toast('Google sign-in could not load. Check your connection.')}
  document.head.append(s)
 }
-const grant={sheets:'https://www.googleapis.com/auth/spreadsheets.readonly',read:'https://www.googleapis.com/auth/gmail.readonly',send:'https://www.googleapis.com/auth/gmail.send'}
+const grant={sheets:'https://www.googleapis.com/auth/spreadsheets',read:'https://www.googleapis.com/auth/gmail.readonly',send:'https://www.googleapis.com/auth/gmail.send'}
 function auth(mailOnly=false){
  let cid=($('#cid')?.value||cfg.client||'').trim()
  if(!validClient(cid)){if(!$('#cid'))settings();$('#cid').closest('details').open=true;$('#cid').focus();message('Complete the one-time Google setup below.');return}
  if(!readyGIS){loadGIS();message('Google sign-in is loading. Try signing in again in a moment.');return}
- if(!persist())return
+ if(!persist(true))return
  const requested=mailOnly?[grant.read,grant.send]:Object.values(grant)
+ if(!mailOnly&&(!ids[0]||!ids[1]||!ids[2]))requested.push('https://www.googleapis.com/auth/drive.metadata.readonly')
  google.accounts.oauth2.initTokenClient({client_id:cid,scope:requested.join(' '),include_granted_scopes:false,prompt:'select_account',
  error_callback:()=>message('Google sign-in was not completed. Allow pop-ups and try again.'),
  callback:async r=>{
@@ -153,7 +160,18 @@ function auth(mailOnly=false){
  }catch(e){warnings.push('Gmail: '+e.message)}
  }else warnings.push('Gmail reading was not authorized.')
  if(!mailOnly){
- if(ok('sheets')){oauth=r.access_token;expire=until;account=user||'Google Sheets';for(let p of [3,7,8,10]){delete data[p];delete times[p]}}
+ if(ok('sheets')){
+ if(!ids[0]||!ids[1]||!ids[2])try{
+ let params=new URLSearchParams({q:"trashed=false and 'me' in owners and mimeType='application/vnd.google-apps.spreadsheet' and name='Research Desk | Projects, manuscripts and planning'",fields:'files(id)',pageSize:'2'})
+ let found=await api('https://www.googleapis.com/drive/v3/files?'+params,r.access_token)
+ if(found.files.length!==1)throw Error('Use the owner account or your personal link.')
+ let id=found.files[0].id,config=await api('https://sheets.googleapis.com/v4/spreadsheets/'+id+'/values/Workspace!B2:B3',r.access_token)
+ let keys=[sheetID(config.values[0][0]),sheetID(config.values[1][0]),id]
+ if(!keys.every(valid))throw Error('Check the Workspace tab.')
+ ids=keys;sessionStorage.setItem('desk-ids',JSON.stringify(ids))
+ if(cfg.remember){cfg.ids=ids;localStorage.setItem('rd-settings-v1',JSON.stringify(cfg))}
+ }catch(e){return message('Could not find the workspace. '+e.message+' Check Drive API access or use your personal launch link.')}
+ oauth=r.access_token;expire=until;account=user||'Google Sheets';for(let p of [3,7,8,10,16]){delete data[p];delete times[p]}}
  else warnings.push('Private Sheets access was not granted.')
  }
  if(!user&&(!ok('sheets')||mailOnly))return message(warnings.join(' '))
@@ -213,5 +231,82 @@ $('header').innerHTML='<button aria-label="Navigation" onclick="toggle()">'+ic(1
 $('#search').oninput=e=>{query=e.target.value.toLowerCase().trim();filter=country=uni='';draw()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-Math.max(0,...Object.values(times))>30000)refresh()})
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();$('#search').focus()}})
+
+let rank='',headers={},editing=null,saving=false
+const activeSheets=()=>!!oauth&&expire>Date.now()
+const sheetApi=p=>'https://sheets.googleapis.com/v4/spreadsheets/'+ids[tabs[p][0]]
+const a1=(p,r)=>encodeURIComponent("'"+tabs[p][1]+"'!"+r)
+const nowDhaka=()=>new Date().toLocaleString('sv-SE',{timeZone:'Asia/Dhaka'})
+function deadline(r){
+ const dates=s=>[...String(s||'').matchAll(/\b(20\d\d-\d\d-\d\d)(?:[ T](\d\d:\d\d(?::\d\d)?))?/g)].map(m=>({d:m[1],t:m[2]||''}))
+ const local=dates(r.a[7]),now=nowDhaka(),events=[]
+ if(/past deadlines/i.test(r.a[7]))return
+ if(local.length){
+ local.forEach(({d,t},i)=>events.push({d,t,zone:t?'Dhaka':'Dhaka date',type:i&&/commitment/i.test(r.a[7])?'Commitment':i?'Full paper':/ARR/.test(r.a[5])?'ARR':local.length>1?'Abstract / registration':'Submission'}))
+ }else for(let i of [5,6]){
+ let raw=r.a[i],m=dates(raw)[0];if(!m||events.some(e=>e.d===m.d))continue
+ events.push({...m,zone:/AoE/i.test(raw)?'AoE · check time':'Check time zone',type:i===5?'Abstract / registration':'Submission'})
+ }
+ return events.find(e=>e.zone==='Dhaka'?e.d+' '+e.t.slice(0,5)>=now.slice(0,16):e.d>=now.slice(0,10))
+}
+function sortedConfs(){return group(9).map(r=>({...r,event:deadline(r)})).sort((a,b)=>(a.event?.d||'z').localeCompare(b.event?.d||'z'))}
+function agenda(){
+ const events=sortedConfs().filter(r=>r.event),tasks=group(16),todo=tasks.filter(r=>!/^done|completed$/i.test(r.status)).sort((a,b)=>(a.date||'z').localeCompare(b.date||'z')||(['High','Medium','Low'].indexOf(a.a[4])-['High','Medium','Low'].indexOf(b.a[4])))
+ const done=tasks.length-todo.length
+ return '<div class="grid agenda"><section><h2>'+ic(9)+'Upcoming conferences'+bt('View all','go(9)')+'</h2>'+
+ (events.slice(0,5).map(r=>{
+ const {d,t,zone,type}=r.event,j=list.push(r)-1,day=new Date(d+'T12:00:00Z'),month=day.toLocaleString('en-US',{month:'short',timeZone:'UTC'})
+ return '<button class="event" onclick="details('+j+')"><span class="cal">'+month+'<b>'+d.slice(-2)+'</b></span><span class="name">'+esc(r.title)+' <em class="grade '+(r.a[1]==='A*'?'star':'')+'">'+esc(r.a[1]||'NR')+'</em><small>'+short(r.sub,48)+'</small></span><span class="cut">'+esc(t?t+' '+zone:zone)+'<small>'+esc(type)+'</small></span></button>'
+ }).join('')||'<p class="note">'+(fetching?'Loading dates…':'No upcoming dates in the tracker.')+'</p>')+
+ '</section><section><h2>'+ic(10)+'To-do'+bt('View all','go(16)')+'</h2>'+
+ (times[16]?'<div class="meter">'+done+' of '+tasks.length+' done<progress value="'+done+'" max="'+(tasks.length||1)+'"></progress></div>'+
+ (todo.slice(0,4).map(r=>{let j=list.push(r)-1;return '<div class="todo"><button aria-label="Complete '+esc(r.title)+'" class="tick" onclick="finish('+j+')"></button><button onclick="details('+j+')"><span>'+esc(r.title)+'<small>'+esc([r.a[10]||r.sub,r.date].filter(Boolean).join(' · '))+'</small></span></button>'+tag(r.a[4])+'</div>'}).join('')||'<p class="note">No open tasks.</p>'):'<div class="locked">'+tile(10)+'<b>Your private task list</b><small>'+(!activeSheets()?'Sign in to see your tasks, projects and manuscripts.':fetching?'Loading your workbook…':'Check private workbook access.')+'</small>'+(!activeSheets()?googleBtn():bt('Connections','settings()',18,'secondary'))+link('Open To-do in Sheets',url(16))+'</div>')+
+ (times[16]?'<div class="note">'+bt('New task','editor(16)',14,'link')+'</div>':'')+'</section></div>'
+}
+function editor(p,r){
+ if(!activeSheets()||!headers[p]?.length||errors[p]){
+ modal('Edit '+titles[p],'<p>Connect the account with edit access to save changes directly. You can also edit the source Sheet.</p><div class="actions">'+googleBtn('Sign in with Google','startAuth()')+link('Open Sheet',url(p,r?.row),'secondary')+'</div>');return}
+ let head=headers[p],v=r?[...r.a]:head.map(()=>''),primary=({2:1,5:1,6:2,12:1})[p]||0
+ if(!r&&p===16){v[2]='Open';v[4]='Medium';v[11]='Once'}
+ editing={p,r,head:[...head],v,primary,id:ids[tabs[p][0]]}
+ modal((r?'Edit · ':'New · ')+titles[p],'<form id="record" onsubmit="saveEdit(event)">'+head.map((h,i)=>{
+ if(!h)return ''
+ let choices=p===16&&i===2?['Open','In progress','Waiting','Done']:[7,8,10,16].includes(p)&&i===4?['High','Medium','Low']:null
+ let field=choices?'<select id="f'+i+'">'+opts([...choices,v[i]],v[i],'Choose')+'</select>':(v[i].length>72||/notes|details|summary|background|materials|research fit/i.test(h))?'<textarea id="f'+i+'">'+esc(v[i])+'</textarea>':'<input id="f'+i+'" type="'+([7,8,10,16].includes(p)&&[5,6].includes(i)&&(!v[i]||/^\d{4}-\d{2}-\d{2}$/.test(v[i]))?'date':'text')+'" value="'+esc(v[i])+'">'
+ return '<label>'+esc(h)+(i===primary?' *':'')+field+'</label>'
+ }).join('')+'<p id="editError" role="alert"></p><div class="actions"><button class="primary" type="submit">Save to Sheets</button>'+link('Open Sheet',url(p,r?.row))+'</div></form>')
+}
+function startAuth(){closeBox();auth(false)}
+async function finish(j){
+ let r=list[j];if(!activeSheets())return editor(16,r)
+ let v=[...r.a];v[2]='Done'
+ try{await writeCells({r,p:16,head:r.head,id:ids[2]},v)}catch(e){toast(e.message)}
+}
+async function saveEdit(e){
+ e.preventDefault();if(saving)return
+ let {p,r,v,primary}=editing,values=v.map((x,i)=>$('#f'+i)?.value.trim()??x)
+ if(!values[primary])return $('#editError').textContent='Please enter '+editing.head[primary]+'.'
+ if(!r&&group(p).some(a=>a.title.toLowerCase()===values[primary].toLowerCase())&&!confirm('A record with this name exists. Add another?'))return
+ try{await writeCells(editing,values)}catch(e){if($('#editError'))$('#editError').textContent=e.message;else toast(e.message)}
+}
+async function writeCells({r,p,head,id},values){
+ if(saving)return
+ if(!activeSheets()||id!==ids[tabs[p][0]])throw Error('Reconnect your workbook before saving.')
+ saving=true
+ try{
+ let base=sheetApi(p)+'/values',end=tabs[p][3].split(':')[1],post=body=>({method:'POST',body:JSON.stringify(body)})
+ if(r){
+ let row=r.row,current=(await api(base+'/'+a1(p,'A'+row+':'+end+row),oauth)).values?.[0]||[]
+ if(r.a.some((v,i)=>v!==String(current[i]??'').trim()))throw Error('The source row changed. Refresh and reopen it before editing.')
+ let changes=values.flatMap((x,i)=>x===r.a[i]?[]:[{range:"'"+tabs[p][1]+"'!"+String.fromCharCode(65+i)+row,values:[[x]]}])
+ if(changes.length)await api(base+':batchUpdate',oauth,post({valueInputOption:'RAW',data:changes}))
+ }else{
+ await api(base+'/'+a1(p,tabs[p][3])+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',oauth,post({values:[values]}))
+ }
+ if($('dialog').open)closeBox()
+ sequence++;fetching=false;filter=country=uni=rank='';toast('Saved to Google Sheets');await refresh()
+ }finally{saving=false}
+}
+
 loadGIS();draw();refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
 </script></body></html>
