@@ -4,6 +4,7 @@
 @media(max-width:1150px){.stats{gap:10px}.stats button{padding:14px 10px;gap:10px}.tile{width:36px;height:36px}.grid{grid-template-columns:1fr 1fr}.chart{gap:10px}}
 @media(max-width:990px){main{margin:0}aside{display:none}.hide aside{display:flex}.hide #mobile{display:block;position:fixed;inset:0;z-index:3;background:#17234866;width:100%}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats button{font-size:13px}.stats strong{font-size:24px}.crumb{display:none}.search{width:100%}article{padding:20px 13px}header{height:60px}h1{font-size:26px}.chart{gap:14px;padding:18px}.ring{width:117px;height:117px}.ring div{width:89px;height:89px}.item{padding:13px}.item .tag{font-size:12px}.pad,.intro .pad{padding:16px}.tools select{max-width:100%}}
+.googleBtn{background:#fff;border:1px solid #ced4df;color:#27344d;padding:9px 14px;white-space:nowrap;border-radius:22px;font-size:14px;font-weight:550;line-height:20px}.googleBtn:hover{background:#f4f7ff;border-color:#95a7cf;color:#233d75}.googleBtn svg{stroke:none;flex:none}.accountLine{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.accountLine small{display:block}.pad details{font-size:14px}.pad summary{cursor:pointer;color:var(--v);font-weight:600}.pad details p{margin-top:9px}.pad input{min-width:0}.pad label{min-width:0}.pad{grid-template-columns:minmax(0,1fr)}#identity{flex:none}.search{min-width:0}#msg{color:#9a4718}#msg:empty{display:none}@media(max-width:600px){header{padding:0 10px;gap:8px}.googleBtn{font-size:13px;padding:8px 10px;gap:6px}.search input{padding-left:10px}.search svg{display:none}.crumb{display:none}}
 </style></head><body><button id="mobile" aria-label="Close navigation" onclick="toggle()"></button><aside></aside><main><header></header><article></article></main><dialog></dialog><div id="toast" role="status"></div>
 <script>
 'use strict'
@@ -14,17 +15,42 @@ const titles=['','Overview','Professor outreach','Replies & mail','University de
 const icon=[0,1,2,3,4,5,6,7,8,9,10,16,10,9,8,10],valid=x=>/^[\w-]{25,100}$/.test(x),sheetID=x=>x.trim().match(/(?:spreadsheets\/d\/|^)([\w-]{25,100})/)?.[1]||''
 let cfg=JSON.parse(localStorage.getItem('rd-settings-v1')||'{}'),incoming=location.hash.slice(1).split('.')
 if(incoming.length===3&&incoming.every(valid)){cfg.ids=incoming;sessionStorage.setItem('desk-ids',JSON.stringify(incoming));history.replaceState(null,'',location.pathname)}
-let ids=JSON.parse(sessionStorage.getItem('desk-ids')||'null')||cfg.ids||[],page=1,query='',filter='',country='',uni='',sent=false,data={},errors={},times={},fetching=false,account='',oauth='',expire=0,mailTokens={},live=[],list=[],timer,sequence=0
+cfg.client=cfg.client||localStorage.getItem("desk-client")||"";let ids=JSON.parse(sessionStorage.getItem('desk-ids')||'null')||cfg.ids||[],page=1,query='',filter='',country='',uni='',sent=false,data={},errors={},times={},fetching=false,account='',oauth='',expire=0,mailTokens={},live=[],list=[],timer,sequence=0
 const url=(p,row)=>{let [n,t,g]=tabs[p];return ids[n]?'https://docs.google.com/spreadsheets/d/'+ids[n]+'/edit#gid='+g+(row?'&range=A'+row:''):''}
 function toggle(){document.body.classList.toggle('hide')}
 function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',5000)}
 function modal(title,html){let d=$('dialog');d.innerHTML='<h2>'+esc(title)+bt('Close','closeBox()',15)+'</h2><div class="pad">'+html+'</div>';if(!d.open)d.showModal();d.scrollTop=0}
 function closeBox(){$('dialog').close()}
 function go(i,c='',u='',s=false){page=i;filter='';country=c;uni=u;sent=s;query='';$('#search').value='';if(innerWidth<=990)document.body.classList.remove('hide');draw();scrollTo(0,0)}
-function setupHTML(){return '<p>Connect the Google Sheets you already use. Links stay in this tab unless you choose to remember them.</p>'+['Scholarship and outreach tracker','Research__idea','Private projects and mail workbook'].map((s,i)=>'<label>'+s+'<input id="id'+i+'" value="'+esc(ids[i]||'')+'" placeholder="Paste a Google Sheets URL"></label>').join('')+'<label>Google OAuth web client ID (optional)<input id="cid" placeholder="…apps.googleusercontent.com" value="'+esc(cfg.client||'')+'"></label><div><input style="width:auto" type="checkbox" id="remember" '+(cfg.remember?'checked':'')+'> Remember sheet links on this device</div><div class="actions">'+bt('Connect sheets','connect()',18,'primary')+bt('Disconnect','disconnect()',null,'secondary')+'</div><p class="muted">For private Sheets and direct Gmail access, enable Sheets API and Gmail API in Google Cloud. Create a Web client with JavaScript origin '+esc(location.origin)+' and add your accounts as test users if needed. Enter only the client ID. '+link('Open Google Cloud','https://console.cloud.google.com/auth/clients')+'</p>'}
-function settings(){loadGIS();modal('Connections',setupHTML()+'<hr><div class="actions">'+bt('Authorize private Sheets','auth(false)',18,'secondary')+bt('Connect Gmail','auth(true)',2,'secondary')+'</div><p id="msg">'+esc([account,...Object.keys(mailTokens)].filter(Boolean).join(' · '))+'</p>')}
-function disconnect(){sessionStorage.removeItem('desk-ids');localStorage.removeItem('rd-settings-v1');location.reload()}
-function connect(){let a=[0,1,2].map(i=>sheetID($('#id'+i).value));if(!a[0])return alert('Enter the tracker URL.');cfg={ids:a,client:$('#cid').value.trim(),remember:$('#remember').checked};ids=a;sessionStorage.setItem('desk-ids',JSON.stringify(a));if(cfg.remember)localStorage.setItem('rd-settings-v1',JSON.stringify(cfg));else localStorage.removeItem('rd-settings-v1');data={};errors={};times={};live=[];closeBox();sequence++;fetching=false;go(1);refresh()}
+const gLogo='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-2 3.3-4.7 3.3-8.1Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.6l-3.6-2.8a6.6 6.6 0 0 1-10-3.5H2v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.7 14.1a6.7 6.7 0 0 1 0-4.2V7.1H2a11 11 0 0 0 0 9.8Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .5 4.2 1.6l3.1-3.1A11 11 0 0 0 2 7.1l3.7 2.8A6.7 6.7 0 0 1 12 5.4Z"/></svg>'
+const googleBtn=(label='Sign in with Google',fn='auth(false)')=>'<button class="googleBtn" onclick="'+fn+'">'+gLogo+esc(label)+'</button>'
+const activeMail=()=>Object.keys(mailTokens).filter(u=>mailTokens[u].until>Date.now())
+function badge(){let all=activeMail(),connected=oauth&&expire>Date.now();$('#identity').innerHTML=connected||all.length?googleBtn(connected&&all.length?'Accounts':'Finish sign-in','settings()'):googleBtn()}
+function setupHTML(){
+ let all=activeMail(),connected=oauth&&expire>Date.now()
+ return '<h3>Google access</h3><p>Use the account that owns your private workbook. Allow Sheets reading, Gmail reading and sending. You review each email before sending.</p>'+
+ (connected?'<div class="accountLine"><div><b>Sheets</b><small>'+esc(account)+'</small></div>'+tag('Connected')+'</div>':'')+
+ all.map(u=>'<div class="accountLine"><div><b>Gmail</b><small>'+esc(u)+'</small></div>'+tag(mailTokens[u].send?'Read and send':'Read only')+'</div>').join('')+
+ '<div class="actions">'+googleBtn(connected?'Switch Google account':'Sign in with Google')+((connected||all.length)?bt('Add another Gmail','auth(true)',2,'secondary')+bt('Sign out','signOut()',null,'secondary'):'')+'</div><p id="msg"></p>'+
+ '<details '+(!cfg.client?'open':'')+'><summary>One-time Google setup</summary><p>In '+link('Google Cloud','https://console.cloud.google.com/auth/clients')+', enable the '+link('Sheets API','https://console.cloud.google.com/apis/library/sheets.googleapis.com')+' and '+link('Gmail API','https://console.cloud.google.com/apis/library/gmail.googleapis.com')+' in the same project. Create a Web application client with this authorized JavaScript origin.</p><p><strong>'+esc(location.origin)+'</strong></p><p>For a testing app, add each account under '+link('Audience','https://console.cloud.google.com/auth/audience')+'. Paste the public client ID below. Never enter a secret.</p><label>Web client ID<input id="cid" placeholder="…apps.googleusercontent.com" value="'+esc(cfg.client||'')+'"></label></details>'+
+ '<details '+(!ids[0]?'open':'')+'><summary>Workbook links</summary><p>Use your personal launch link or paste the three Sheet URLs here.</p>'+['Scholarship and outreach tracker','Research__idea','Private projects and mail workbook'].map((s,i)=>'<label>'+s+'<input id="id'+i+'" value="'+esc(ids[i]||'')+'" placeholder="Paste a Google Sheets URL"></label>').join('')+'</details><div><input style="width:auto" type="checkbox" id="remember" '+(cfg.remember?'checked':'')+'> Remember workbook links on this device</div><div class="actions">'+bt('Save settings','connect()',18,'secondary')+bt('Forget this device','disconnect()',null,'link')+'</div><small>Access tokens stay in this tab. Google may ask you to reconnect when they expire.</small>'
+}
+function settings(){if(!ids[0]&&!$('dialog').open){$('#cid')?.focus();return}modal('Connections',setupHTML())}
+function signOut(){location.reload()}
+function disconnect(){sessionStorage.removeItem('desk-ids');localStorage.removeItem('rd-settings-v1');localStorage.removeItem('desk-client');location.reload()}
+function message(s){if($('#msg')){$('#msg').textContent=s;$('#msg').scrollIntoView({block:'nearest'})}else toast(s)}
+function persist(){
+ if(!$('#id0'))return true
+ let a=[0,1,2].map(i=>sheetID($('#id'+i).value))
+ if(!a[0]){message('Open your personal launch link or enter the tracker under Workbook links.');return false}
+ let client=$('#cid').value.trim()
+ if(client&&!validClient(client)){message('Enter the public Web client ID ending in .apps.googleusercontent.com.');return false}
+ if(a.join()!==ids.join()){data={};errors={};times={};live=[];sequence++;fetching=false}
+ cfg={ids:a,client,remember:$('#remember').checked};ids=a;sessionStorage.setItem('desk-ids',JSON.stringify(a));localStorage.setItem('desk-client',client)
+ if(cfg.remember)localStorage.setItem('rd-settings-v1',JSON.stringify(cfg));else localStorage.removeItem('rd-settings-v1')
+ return true
+}
+function connect(){if(!persist())return;closeBox();go(1);refresh()}
 function jsonp(p){
  const [n,t,g,range]=tabs[p]
  return new Promise((ok,fail)=>{let script=document.createElement('script'),name='rdcb'+Math.random().toString(36).slice(2),timeout=setTimeout(()=>done(),17000)
@@ -75,15 +101,15 @@ function overview(){
  let universities=uniq(a.map(r=>r.title)).map(s=>a.filter(r=>r.title===s)).sort((x,y)=>y.length-x.length)
  return '<div class="stats">'+stats.map(([i,n,t,f])=>'<button onclick="'+esc(f||'go('+i+')')+'">'+tile(icon[i])+'<span><strong>'+(times[i]?n:'–')+'</strong>'+t+'</span></button>').join('')+'</div><div class="grid"><section><h2>'+ic(4)+'Universities contacted'+bt('View all','go(2,"","",true)')+'</h2>'+universities.slice(0,5).map(rs=>'<button class="item" onclick="'+esc('go(2,"",'+JSON.stringify(rs[0].title)+',true)')+'">'+tile(4)+'<span>'+esc(rs[0].title)+'<small>'+esc(rs[0].place)+'</small></span>'+tag(rs.length+' sent')+'</button>').join('')+(!a.length?'<p class="note">Waiting for sent records.</p>':'')+'</section><section><h2>'+ic(16)+'Outreach by country</h2><div class="chart"><div class="ring" style="background:'+(grad?'conic-gradient('+grad+')':'#eff2fa')+'"><div><b>'+(times[2]?a.length:'–')+'</b>Emails sent</div></div><div class="legend">'+countries.map(([s,n],i)=>'<button onclick="'+esc('go(2,'+JSON.stringify(s)+',"",true)')+'"><i class="dot" style="background:'+colors[i%5]+'"></i>'+esc(s)+'<b>'+n+'</b></button>').join('')+'</div></div><p class="note">'+universities.length+' universities · '+countries.length+' countries · '+mails().filter(r=>isReply(r.status)).length+' replies<br>Counts use dated outreach rows, including delivery failures. Drafts are excluded.</p></section></div><section>'+heading(2,'go(2,"","",true)')+table(sentRows().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6),2)+'</section><br><section>'+heading(3)+table(mails().slice(0,5),3)+'</section>'
 }
-function draw(){
+function draw(){badge();
  nav();list=[];let p=query?0:page;$('#current').textContent=query?'Search':titles[p]
  if(!ids[0]){$('article').innerHTML='<section class="intro"><div class="pad">'+tile(18)+'<h1>Connect Research Desk</h1>'+setupHTML()+'</div></section>';return}
  let last=times[p]||Math.max(0,...Object.values(times)),bad=Object.keys(errors).filter(i=>tabs[i][0]!==2||[3,7,8,10,13,14,15].includes(p)),locked=[3,7,8,10,13,14,15].includes(p)&&(!oauth||expire<=Date.now()),sync=fetching?'Refreshing…':last?'Updated '+new Date(last).toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka'})+' Dhaka · 60s refresh':'Waiting for Sheets'
  let h='<div class="bar"><div><h1>'+(query?'Search results':titles[p])+'</h1><div class="sync"><i class="'+(fetching||bad.length?'wait':'')+'"></i>'+sync+'</div></div><div class="actions">'+bt('Refresh','refresh()',13,'secondary')+(tabs[p]?link('Open Sheet',url(p),'secondary'):'')+bt('Compose','compose()',2,'primary')+'</div></div>'
- if(locked)h+='<div class="notice">Private records need Google authorization. '+bt('Connect Sheets','settings()',18,'link')+' · '+link('Open private workbook',url(7))+'</div>'
+ if(locked)h+='<div class="notice">Private records need Google authorization. '+googleBtn()+' · '+link('Open private workbook',url(7))+'</div>'
  else if(bad.length)h+='<div class="notice">Could not refresh '+bad.map(i=>titles[i]).join(', ')+'. Previously loaded rows may be stale. '+bt('Check access','settings()',18,'link')+'</div>'
  if(p===7||p===8){let counts=uniq(group(p).map(r=>r.status));h+='<div class="actions" style="margin-bottom:16px">'+counts.map(s=>bt(s+' · '+group(p).filter(r=>r.status===s).length,'filter='+JSON.stringify(s)+';draw()',16,'secondary')).join('')+'</div>'}
- if(p===3)h+='<div class="actions" style="margin-bottom:16px">'+bt('Connect mailbox','auth(true)',2,'secondary')+'<small>'+esc(mailStatus||'Showing Sheet statuses. Connect Gmail for live thread updates.')+'</small></div>'
+ if(p===3)h+='<div class="actions" style="margin-bottom:16px">'+(activeMail().length?bt('Add mailbox','auth(true)',2,'secondary'):googleBtn())+'<small>'+esc(mailStatus||'Showing Sheet statuses. Connect Gmail for live thread updates.')+'</small></div>'
  if(p===1)h+=overview()
  else {
  let rows=p?records(p):Object.values(data).flat().concat(live).filter(r=>r.a.join(' ').toLowerCase().includes(query.toLowerCase()))
@@ -98,20 +124,40 @@ let selected
 function details(j){let r=selected=list[j],duplicates=group(r.p).filter(x=>x!==r&&x.row!==r.row&&((r.contact&&r.contact.toLowerCase()===x.contact.toLowerCase())||(x.title.toLowerCase()===r.title.toLowerCase()&&x.sub.toLowerCase()===r.sub.toLowerCase())));modal(titles[r.p],(duplicates.length?'<div class="notice">Possible duplicate in row '+duplicates.map(x=>x.row).join(', ')+'</div>':'')+'<h3>'+esc(r.title)+'</h3><div class="actions">'+(r.row?link('Edit in Sheets',url(r.p,r.row),'secondary'):'')+(r.contact?.includes('@')?bt('Compose email','compose(selected)',2,'primary'):'')+'</div><dl>'+r.a.map((x,i)=>x?'<dt>'+esc(r.head[i]||'Details')+'</dt><dd>'+(link('Open link',x)||esc(x))+'</dd>':'').join('')+'</dl>')}
 
 let mailStatus='',readyGIS=false
-function loadGIS(){if(readyGIS)return;let s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=()=>readyGIS=true;s.onerror=()=>toast('Google sign-in could not load');document.head.append(s)}
-function auth(mail){
- const cid=($('#cid')?.value||cfg.client||'').trim()
- if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(cid)){settings();$('#msg').textContent='Enter a valid web client ID to authorize Google.';return}
- cfg.client=cid;if(cfg.remember)localStorage.setItem('rd-settings-v1',JSON.stringify(cfg))
- if(!readyGIS){loadGIS();return alert('Google sign-in is loading. Click the authorization button again when ready.')}
- let scope=mail?'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send':'https://www.googleapis.com/auth/spreadsheets.readonly'
- google.accounts.oauth2.initTokenClient({client_id:cid,scope,include_granted_scopes:false,prompt:'select_account',error_callback:()=>alert('Google sign-in was not completed.'),callback:async r=>{
- if(r.error)return alert(r.error_description||r.error)
- try{let until=Date.now()+r.expires_in*1000-30000
- if(mail){let user=await api('https://gmail.googleapis.com/gmail/v1/users/me/profile',r.access_token);mailTokens[user.emailAddress]={token:r.access_token,until}}
- else{oauth=r.access_token;expire=until;account='Sheets connected'}
- closeBox();toast('Connected');refresh()
- }catch(e){alert(e.message)}
+const validClient=s=>/^[\w-]+\.apps\.googleusercontent\.com$/.test(s)
+let googleLoading=false
+function loadGIS(){
+ if(readyGIS||googleLoading)return
+ googleLoading=true
+ const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client'
+ s.onload=()=>{readyGIS=true;googleLoading=false}
+ s.onerror=()=>{googleLoading=false;if(cfg.client)toast('Google sign-in could not load. Check your connection.')}
+ document.head.append(s)
+}
+const grant={sheets:'https://www.googleapis.com/auth/spreadsheets.readonly',read:'https://www.googleapis.com/auth/gmail.readonly',send:'https://www.googleapis.com/auth/gmail.send'}
+function auth(mailOnly=false){
+ let cid=($('#cid')?.value||cfg.client||'').trim()
+ if(!validClient(cid)){if(!$('#cid'))settings();$('#cid').closest('details').open=true;$('#cid').focus();message('Complete the one-time Google setup below.');return}
+ if(!readyGIS){loadGIS();message('Google sign-in is loading. Try signing in again in a moment.');return}
+ if(!persist())return
+ const requested=mailOnly?[grant.read,grant.send]:Object.values(grant)
+ google.accounts.oauth2.initTokenClient({client_id:cid,scope:requested.join(' '),include_granted_scopes:false,prompt:'select_account',
+ error_callback:()=>message('Google sign-in was not completed. Allow pop-ups and try again.'),
+ callback:async r=>{
+ if(r.error||!r.access_token)return message(r.error_description||r.error||'No access granted.')
+ let until=Date.now()+Number(r.expires_in)*1000-30000,ok=k=>google.accounts.oauth2.hasGrantedAllScopes(r,grant[k]),user='',warnings=[]
+ if(ok('read')){
+ try{user=(await api('https://gmail.googleapis.com/gmail/v1/users/me/profile',r.access_token)).emailAddress
+ if(user)mailTokens[user]={token:r.access_token,until,send:ok('send')}
+ if(!ok('send'))warnings.push('Sending permission was not granted.')
+ }catch(e){warnings.push('Gmail: '+e.message)}
+ }else warnings.push('Gmail reading was not authorized.')
+ if(!mailOnly){
+ if(ok('sheets')){oauth=r.access_token;expire=until;account=user||'Google Sheets';for(let p of [3,7,8,10]){delete data[p];delete times[p]}}
+ else warnings.push('Private Sheets access was not granted.')
+ }
+ if(!user&&(!ok('sheets')||mailOnly))return message(warnings.join(' '))
+ sequence++;fetching=false;closeBox();draw();refresh();toast(warnings.join(' ')||'Connected to '+user)
  }}).requestAccessToken()
 }
 const gmail='https://gmail.googleapis.com/gmail/v1/users/me/messages'
@@ -140,8 +186,8 @@ async function checkMail(){
 }
 let lastSent=new Set()
 function compose(r){
- let users=Object.keys(mailTokens).filter(u=>mailTokens[u].until>Date.now())
- modal('Compose email','<label>From<select id="from"><option value="">Open Gmail to choose account</option>'+users.map(u=>'<option '+(r?.a[7]===u?'selected':'')+'>'+esc(u)+'</option>').join('')+'</select></label><label>To<input type="email" required id="to" value="'+esc(r?.contact||'')+'"></label><label>Subject<input id="subject" required></label><label>Message<textarea id="body" required></textarea></label><label>Attachment for direct sending (PDF, up to 5 MB)<input type="file" accept=".pdf" id="attachment"></label><p class="muted" id="warning"></p><div class="actions">'+bt('Open in Gmail','send(false)',17,'secondary')+(users.length?bt('Send via Gmail','send(true)',2,'primary'):'')+'</div><p class="muted" id="sendinfo">'+(users.length?'Select a connected sender for direct delivery.':'Authorize Gmail in Connections for direct sending. The Gmail option opens a draft for you to review.')+'</p>')
+ let users=activeMail().filter(u=>mailTokens[u].send)
+ modal('Compose email','<label>From<select id="from"><option value="">Open Gmail to choose account</option>'+users.map(u=>'<option '+((users.length===1||(r?.p===3?r?.a[0]:r?.a[7])===u)?'selected':'')+'>'+esc(u)+'</option>').join('')+'</select></label><label>To<input type="email" required id="to" value="'+esc(r?.contact||'')+'"></label><label>Subject<input id="subject" required></label><label>Message<textarea id="body" required></textarea></label><label>Attachment for direct sending (PDF, up to 5 MB)<input type="file" accept=".pdf" id="attachment"></label><p class="muted" id="warning"></p><div class="actions">'+bt('Open in Gmail','send(false)',17,'secondary')+(users.length?bt('Send via Gmail','send(true)',2,'primary'):'')+'</div><p class="muted" id="sendinfo">'+(users.length?'Select a connected sender for direct delivery.':'Authorize Gmail in Connections for direct sending. The Gmail option opens a draft for you to review.')+'</p>')
  $('#to').oninput=()=>{let x=$('#to').value.trim().toLowerCase(),a=[...sentRows(),...group(5).filter(r=>r.a[0])].filter(r=>x&&r.contact.toLowerCase()===x);$('#warning').textContent=lastSent.has(x)||a.length?'Previously contacted. Check sent mail before sending again.':''};$('#to').oninput()
 }
 function encode64(bytes){let raw='';for(let i=0;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(raw)}
@@ -152,7 +198,7 @@ async function send(direct){
  let to=$('#to').value.trim(),subject=$('#subject').value.trim(),body=$('#body').value,from=$('#from').value,file=$('#attachment').files[0],msg=$('#sendinfo')
  if(!$('#to').reportValidity()||!subject||!body.trim())return msg.textContent='Enter a recipient, subject and message.'
  if(!direct){if(file)return msg.textContent='Remove the PDF here and attach it in Gmail instead.';window.open('https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:1,to,su:subject,body,...(from?{authuser:from}:{})}),'_blank','noopener,noreferrer');return}
- if(!from||mailTokens[from].until<Date.now())return msg.textContent='Choose a connected sender or reconnect Gmail.'
+ if(!from||!mailTokens[from]?.send||mailTokens[from].until<Date.now())return msg.textContent='Choose a connected sender or reconnect Gmail.'
  if(file&&(file.size>5242880||!file.name.toLowerCase().endsWith('.pdf')))return msg.textContent='Choose one PDF up to 5 MB.'
  if(!confirm(($('#warning').textContent||'')+'\nSend now from '+from+' to '+to+'?\n'+subject+(file?'\nAttachment: '+file.name:'')))return
  sending=true;msg.textContent='Sending…'
@@ -163,9 +209,9 @@ async function send(direct){
  lastSent.add(to.toLowerCase());closeBox();toast('Sent via Gmail. Sheet reconciliation runs daily.')
  }catch(e){msg.textContent='Delivery unconfirmed. Check Sent before retrying. '+e.message}finally{sending=false}
 }
-$('header').innerHTML='<button aria-label="Navigation" onclick="toggle()">'+ic(11)+'</button><span class="crumb">Workspace &nbsp; / &nbsp; <b id="current"></b></span><label class="search">'+ic(12)+'<input id="search" type="search" placeholder="Search workspace…" aria-label="Search workspace"></label>'
+$('header').innerHTML='<button aria-label="Navigation" onclick="toggle()">'+ic(11)+'</button><span class="crumb">Workspace &nbsp; / &nbsp; <b id="current"></b></span><label class="search">'+ic(12)+'<input id="search" type="search" placeholder="Search workspace…" aria-label="Search workspace"></label><div id="identity"></div>'
 $('#search').oninput=e=>{query=e.target.value.toLowerCase().trim();filter=country=uni='';draw()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-Math.max(0,...Object.values(times))>30000)refresh()})
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();$('#search').focus()}})
-draw();refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
+loadGIS();draw();refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
 </script></body></html>
